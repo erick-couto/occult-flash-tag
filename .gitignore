@@ -4,3 +4,8 @@
 *.bin
 /occult-flash-tag/app/build/tmp
 /occult-flash-tag/app/build/outputs/logs
+
+# Release signing secrets (never commit)
+/occult-flash-tag/keystore.properties
+*.jks
+*.keystore

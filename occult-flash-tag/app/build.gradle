@@ -3,28 +3,41 @@ apply plugin: 'com.android.application'
 android {
 
     namespace "br.eti.erickcouto.occultflashtag"
-    compileSdk 35
+    compileSdk 36
 
-    buildToolsVersion '35.0.0'
+    buildToolsVersion '36.0.0'
 
     defaultConfig {
         applicationId "br.eti.erickcouto.occultflashtag"
         minSdk 24
-        targetSdkVersion 35
+        targetSdkVersion 36
+    }
+
+    // Release signing is read from occult-flash-tag/keystore.properties, which is NOT committed
+    // (see .gitignore). It needs: storeFile, storePassword, keyAlias, keyPassword.
+    // Without that file the release build is produced unsigned.
+    def keystorePropertiesFile = rootProject.file("keystore.properties")
+    def keystoreProperties = new Properties()
+    if (keystorePropertiesFile.exists()) {
+        keystorePropertiesFile.withInputStream { keystoreProperties.load(it) }
     }
 
     signingConfigs {
         release {
-            storeFile file("XXXXX")
-            storePassword "XXXXX"
-            keyAlias "XXXXX"
-            keyPassword "XXXXX"
+            if (keystorePropertiesFile.exists()) {
+                storeFile file(keystoreProperties['storeFile'])
+                storePassword keystoreProperties['storePassword']
+                keyAlias keystoreProperties['keyAlias']
+                keyPassword keystoreProperties['keyPassword']
+            }
         }
     }
 
     buildTypes {
         release {
-            signingConfig signingConfigs.release
+            if (keystorePropertiesFile.exists()) {
+                signingConfig signingConfigs.release
+            }
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }

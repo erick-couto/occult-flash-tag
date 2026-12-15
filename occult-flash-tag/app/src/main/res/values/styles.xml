@@ -3,6 +3,11 @@
     <style name="AppTheme" parent="AppBaseTheme">
         <item name="android:textColorHint">@color/red_dark</item>
     </style>
+    <!-- Settings screen draws its own Toolbar so it can be placed below the status bar. -->
+    <style name="AppTheme.NoActionBar">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
     <style name="ButtonBarButton"/>
 	<style name="ButtonBar" parent="@android:style/ButtonBar"/>
 
